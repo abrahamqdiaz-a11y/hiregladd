@@ -351,10 +351,6 @@ export const about = {
         "We believe recruitment should be straightforward, partnerships should be accountable, and business owners should have the freedom to focus on growing their companies rather than managing every detail.",
       ],
     },
-    {
-      heading: "Part of EchelonFox",
-      body: ["HireGladd is an EchelonFox company."],
-    },
   ],
   closing: "Your business. Your people. Your growth. We're here to support all three.",
   founder: {
