@@ -13,6 +13,14 @@ export const site = {
   /** Optional public contact details for the footer. Leave as-is to hide. */
   contactEmail: "[CONTACT EMAIL]",
   contactPhone: "[CONTACT PHONE]",
+  /**
+   * Shown in the privacy policy. GDPR requires the legal name and a postal
+   * address of the business that controls the data, plus a way to reach it.
+   * privacyEmail falls back to contactEmail if left as a placeholder.
+   */
+  legalName: "[LEGAL BUSINESS NAME]",
+  postalAddress: "[POSTAL ADDRESS]",
+  privacyEmail: "[PRIVACY EMAIL]",
 
   nav: [
     { label: "Hiring", href: "/#hiring" },
@@ -375,7 +383,7 @@ export const contact = {
     submit: "Send",
     sending: "Sending…",
     error: "Something went wrong and your message wasn't sent. Please try again.",
-    privacyNote: "We only use your details to reply to you. See our",
+    privacyNote: "We use your details to reply to you and never sell them. See our",
     privacyLink: "privacy policy",
   },
 };

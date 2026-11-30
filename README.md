@@ -18,7 +18,10 @@ npm run build      # static site in out/
 | Contact email / phone (optional, footer + privacy) | `content/en/site.ts` → `site.contactEmail`, `site.contactPhone` |
 | Your name, title and bio | `content/en/site.ts` → `about.founder` |
 | Real proof (quotes / results, with permission) | `content/en/site.ts` → `home.proof.items` |
+| Legal business name, postal address, privacy email (required by GDPR) | `content/en/site.ts` → `site.legalName`, `site.postalAddress`, `site.privacyEmail` |
 | Privacy policy review (draft) | `app/privacy/page.tsx` |
+
+**Privacy note:** the site sets no cookies and loads no third-party scripts, so it needs no cookie banner. If you add analytics, ad pixels, embedded videos/maps or chat widgets, add a consent banner and update the privacy policy first.
 
 Placeholders show as yellow dashed boxes on local builds and Netlify deploy previews. On the live production site they're hidden until filled in.
 

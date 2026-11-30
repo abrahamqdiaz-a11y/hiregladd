@@ -27,7 +27,11 @@ export function UnsubscribeForm() {
 
   useEffect(() => {
     const fromLink = new URLSearchParams(window.location.search).get("email");
-    if (fromLink) setEmail(fromLink);
+    if (fromLink) {
+      setEmail(fromLink);
+      // Don't leave the address sitting in the address bar or browser history.
+      window.history.replaceState(null, "", window.location.pathname);
+    }
   }, []);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
