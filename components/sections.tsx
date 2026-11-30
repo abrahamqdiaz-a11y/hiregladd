@@ -102,7 +102,7 @@ export function FaqList({
   );
 }
 
-export function CtaBand({ heading, body }: { heading: string; body: string }) {
+export function CtaBand({ heading, body, href = "/contact/" }: { heading: string; body: string; href?: string }) {
   return (
     <section aria-labelledby="cta-heading" className="bg-paper py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -112,7 +112,7 @@ export function CtaBand({ heading, body }: { heading: string; body: string }) {
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-white/85 sm:text-xl">{body}</p>
           <div className="mt-9">
-            <ButtonLink href="/contact/" variant="inverse">
+            <ButtonLink href={href} variant="inverse">
               {site.ctaLabel}
               <Icon name="arrow" className="h-5 w-5" />
             </ButtonLink>

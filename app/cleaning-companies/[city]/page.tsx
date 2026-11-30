@@ -212,7 +212,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                 </li>
               ))}
             </ul>
-            <ButtonLink href="/contact/" variant="inverse" className="relative mt-8">
+            <ButtonLink href={home.office.href} variant="inverse" className="relative mt-8">
               {home.office.button}
               <Icon name="arrow" className="h-5 w-5" />
             </ButtonLink>

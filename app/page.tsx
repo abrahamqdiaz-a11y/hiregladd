@@ -46,7 +46,7 @@ function RoleBoard() {
 }
 
 export default function HomePage() {
-  const { hero, problem, industries, whatYouGet, roles, promise, compare, office, why } = home;
+  const { hero, services, problem, industries, whatYouGet, roles, promise, compare, office, why } = home;
 
   return (
     <>
@@ -84,6 +84,33 @@ export default function HomePage() {
             </ul>
           </div>
           <RoleBoard />
+        </Container>
+      </section>
+
+      {/* 2b. Our two services: hiring first, business operations second */}
+      <section aria-label={services.label} className="bg-wash py-12 sm:py-16">
+        <Container>
+          <ul className="grid gap-5 md:grid-cols-2">
+            {services.items.map((s) => (
+              <li key={s.tag}>
+                <Link
+                  href={s.href}
+                  className="group flex h-full items-start gap-5 rounded-2xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-accent hover:shadow-xl hover:shadow-accent/10 sm:p-8"
+                >
+                  <IconBadge name={s.icon} size="lg" />
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="text-sm font-bold uppercase tracking-[0.14em] text-accent">{s.tag}</span>
+                    <span className="mt-2 text-2xl font-extrabold leading-tight">{s.title}</span>
+                    <span className="mt-2 text-muted">{s.body}</span>
+                    <span className="mt-4 inline-flex items-center gap-2 font-bold text-accent">
+                      {s.linkLabel}
+                      <Icon name="arrow" className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
@@ -234,19 +261,20 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* 10. Office support */}
+      {/* 10. Outsourced business operations (second service) */}
       <section id={office.id} aria-labelledby="office-heading" className="bg-paper pb-16 sm:pb-24">
         <Container>
           <div className="on-dark relative overflow-hidden rounded-3xl bg-gradient-to-br from-accent to-accent-dark p-6 text-white sm:p-10 md:flex md:items-center md:gap-12">
             <div aria-hidden="true" className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10" />
             <div className="relative md:w-1/2">
               <IconBadge name={office.icon} dark />
-              <h2 id="office-heading" className="mt-5 text-3xl font-extrabold sm:text-4xl">{office.heading}</h2>
+              <p className="mt-5 text-sm font-bold uppercase tracking-[0.14em] text-accent-glow">{office.eyebrow}</p>
+              <h2 id="office-heading" className="mt-1 text-3xl font-extrabold sm:text-4xl">{office.heading}</h2>
               <p className="mt-3 text-lg text-white/85">{office.body}</p>
             </div>
             <div className="relative mt-8 md:mt-0 md:w-1/2">
               <CheckList items={office.points} dark className="text-lg font-semibold" />
-              <ButtonLink href="/contact/" variant="inverse" className="mt-7">
+              <ButtonLink href={office.href} variant="inverse" className="mt-7">
                 {office.button}
                 <Icon name="arrow" className="h-5 w-5" />
               </ButtonLink>

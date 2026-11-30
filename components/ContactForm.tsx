@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { contact } from "@/content/en/site";
@@ -34,6 +34,14 @@ export function ContactForm({ industries }: { industries: string[] }) {
   const f = contact.form;
   const router = useRouter();
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
+  const [service, setService] = useState("");
+
+  // Links like /contact/?service=operations preselect the matching service.
+  useEffect(() => {
+    const key = new URLSearchParams(window.location.search).get("service");
+    const match = f.services.find((s) => s.key === key);
+    if (match) setService(match.label);
+  }, [f.services]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -68,6 +76,23 @@ export function ContactForm({ industries }: { industries: string[] }) {
           Don&apos;t fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" />
         </label>
       </p>
+
+      <div>
+        <Label htmlFor="service">{f.service}</Label>
+        <select
+          id="service"
+          name="service"
+          required
+          value={service}
+          onChange={(e) => setService(e.target.value)}
+          className={input}
+        >
+          <option value="" disabled>{f.servicePrompt}</option>
+          {f.services.map((s) => (
+            <option key={s.key} value={s.label}>{s.label}</option>
+          ))}
+        </select>
+      </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
