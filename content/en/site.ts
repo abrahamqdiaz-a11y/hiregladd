@@ -32,7 +32,7 @@ export const site = {
       { label: "HVAC, Plumbing & Electrical", href: "/industries/hvac-plumbing-electrical/" },
     ],
     resources: [
-      { label: "Articles", href: "/articles/" },
+      { label: "Insights", href: "/insights/" },
       { label: "All industries", href: "/industries/" },
       { label: "About", href: "/about/" },
     ],

@@ -84,4 +84,9 @@ details[open] .faq-chevron { transform: rotate(180deg); }
 .prose li::marker { color: var(--color-accent); }
 .prose blockquote { border-left: 4px solid var(--color-accent); background: var(--color-accent-soft); padding: 1em 1.25em; border-radius: 0 1rem 1rem 0; font-weight: 600; }
 .prose blockquote p { color: var(--color-ink); }
+.prose .table-wrap { overflow-x: auto; }
+.prose table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: 1rem; line-height: 1.5; }
+.prose th, .prose td { border-bottom: 1px solid var(--color-line); padding: 0.65em 0.75em; text-align: left; vertical-align: top; }
+.prose th { color: var(--color-ink); font-weight: 800; background: var(--color-wash); }
+.prose td { color: #374151; }
 @media (min-width: 640px) { .prose h2 { font-size: 2rem; } }
