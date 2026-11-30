@@ -310,24 +310,45 @@ export const about = {
   seo: {
     title: "About HireGladd",
     description:
-      "HireGladd is a hiring and office-support firm for owner-run businesses. One flat monthly fee, English and Spanish. An EchelonFox company.",
+      "HireGladd is a recruitment and business support firm for owner-led trade and service companies. One straightforward monthly fee, English and Spanish. An EchelonFox company.",
   },
-  heading: "About HireGladd",
-  intro:
-    "HireGladd is a hiring firm for owner-run businesses, and we know trade and service companies especially well. We find the people our clients need, and when they want it, we work as their office team too, so the owner can stay on the jobs.",
+  heading: "Built for the Businesses That Build America.",
+  intro: "Running a business shouldn't mean doing everyone's job.",
+  lead: [
+    "HireGladd is a recruitment and business support firm built for owner-led companies. We help businesses find dependable people, strengthen their operations, and build the teams they need to grow.",
+    "We specialize in industries where hard work, reliability, and reputation matter most.",
+  ],
   sections: [
     {
-      heading: "Why we exist",
+      heading: "Our Story",
       body: [
-        "Owners of roofing, HVAC, plumbing, electrical and cleaning companies are some of the hardest-working people we know. Most of them are on job sites all day, short on people, and doing office work at night.",
-        "Big companies have a hiring team and an office staff. A company with 15 people usually has the owner. We built HireGladd to be that team for them.",
+        "Small business owners face many of the same operational challenges as large corporations, but without the same resources.",
+        "Finding qualified employees, answering customers, coordinating schedules, following up on estimates, and managing day-to-day operations often fall on the shoulders of one person: the owner.",
+        "We created HireGladd to change that.",
+        "Our purpose is to give small and growing businesses access to the people, expertise, and operational support that larger companies take for granted.",
       ],
     },
     {
-      heading: "How we work with you",
+      heading: "More Than a Recruitment Firm",
       body: [
-        "We're a firm, not a freelancer. When you work with us, you get a team that knows your company, your roles and your customers.",
-        "We work inside the phone, email and job software you already use, in English and Spanish. You pay one flat monthly fee, with no per-hire commissions. We never charge job seekers.",
+        "Hiring the right people is only part of building a successful business. Having the infrastructure to support them is equally important.",
+        "Whether you need skilled tradespeople, administrative staff, or a dedicated team to manage your back-office operations, we work as an extension of your business.",
+        "We integrate with your existing systems, communicate in English and Spanish, and take the time to understand how your company operates.",
+        "No per-hire commissions. No unnecessary complexity. Just dependable support through a straightforward monthly pricing model.",
+      ],
+    },
+    {
+      heading: "Who We Serve",
+      body: [
+        "We work with ambitious, owner-led businesses across industries including roofing, construction, HVAC, plumbing, electrical, cleaning, and other trade and service industries.",
+        "Our clients are businesses that have outgrown doing everything themselves but aren't necessarily ready to build full-scale internal departments.",
+      ],
+    },
+    {
+      heading: "What We Believe",
+      body: [
+        "Small businesses deserve access to exceptional talent and professional business infrastructure, regardless of their size.",
+        "We believe recruitment should be straightforward, partnerships should be accountable, and business owners should have the freedom to focus on growing their companies rather than managing every detail.",
       ],
     },
     {
@@ -335,6 +356,7 @@ export const about = {
       body: ["HireGladd is an EchelonFox company."],
     },
   ],
+  closing: "Your business. Your people. Your growth. We're here to support all three.",
   founder: {
     heading: "Who's behind HireGladd",
     /** Replace with your real bio. While it's a placeholder, it's hidden on the live site. */

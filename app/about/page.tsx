@@ -22,6 +22,12 @@ export default function AboutPage() {
       <Section labelledBy="about-body">
         <h2 id="about-body" className="sr-only">About us</h2>
         <div className="mx-auto max-w-3xl space-y-14">
+          <div className="space-y-4">
+            {about.lead.map((p) => (
+              <p key={p} className="text-xl font-medium sm:text-2xl">{p}</p>
+            ))}
+          </div>
+
           {about.sections.map((s) => (
             <div key={s.heading}>
               <H2>{s.heading}</H2>
@@ -46,6 +52,10 @@ export default function AboutPage() {
               stays hidden on the live site until you fill it in.
             </Placeholder>
           )}
+
+          <p className="border-l-4 border-accent pl-5 text-2xl font-extrabold leading-snug sm:text-3xl">
+            {about.closing}
+          </p>
         </div>
       </Section>
 
