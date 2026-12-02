@@ -7,6 +7,9 @@
  * live site until filled.
  */
 
+/** URL of the Outsourced Business Operations service page. */
+export const OPERATIONS_PATH = "/services/outsourced-business-operations/";
+
 export const site = {
   /** Your calendar booking link (Calendly, Cal.com, etc.). */
   bookingUrl: "[BOOKING LINK]",
@@ -16,16 +19,21 @@ export const site = {
 
   nav: [
     { label: "Hiring", href: "/#hiring" },
+    { label: "Business Operations", href: OPERATIONS_PATH },
     { label: "How it works", href: "/#how-it-works" },
     { label: "Industries", href: "/industries/" },
     { label: "About", href: "/about/" },
   ],
   ctaLabel: "Book a call",
   footer: {
-    tagline: "Hiring for growing businesses, with office support when you need it.",
+    tagline: "Hiring for growing trade and service businesses, plus outsourced office operations when you need more than hiring.",
     parent: "An EchelonFox company",
     privacy: "Privacy policy",
     /** A link is shown only if its page exists; otherwise the label shows as plain text. */
+    services: [
+      { label: "Hiring & Recruitment", href: "/#hiring" },
+      { label: "Business Operations", href: OPERATIONS_PATH },
+    ],
     industries: [
       { label: "Cleaning companies", href: "/cleaning-companies/" },
       { label: "Roofing", href: "/industries/roofing/" },
@@ -55,7 +63,7 @@ export const home = {
     headline: "We find your people.",
     headlineAccent: "You run your business.",
     subhead:
-      "HireGladd finds and screens the field and office staff you need, for one flat monthly fee. You only meet the people worth your time.",
+      "HireGladd finds and screens the field and office staff you need, for one flat monthly fee. You only meet the people worth your time. Need help running the office too? Our team can handle that as well.",
     secondaryCta: "See the roles we fill",
     points: ["One flat monthly fee", "No per-hire fees", "English and Spanish"],
     /** Illustration only: shows what working with us looks like. Not real client data. */
@@ -69,6 +77,28 @@ export const home = {
         { role: "Office coordinator", status: "Started Monday", icon: "clipboard" },
       ],
     },
+  },
+  /** The two services, shown right under the hero. Hiring stays first. */
+  services: {
+    label: "Our services",
+    items: [
+      {
+        icon: "users",
+        tag: "Hiring & Recruitment",
+        title: "We find the people your business needs.",
+        body: "Field and office staff, screened before you meet them, for one flat monthly fee.",
+        href: "/#hiring",
+        linkLabel: "See how hiring works",
+      },
+      {
+        icon: "inbox",
+        tag: "Outsourced Business Operations",
+        title: "We help run your office while you run your business.",
+        body: "Customer calls, scheduling, estimate follow-up and admin work, handled by our team as an ongoing monthly service.",
+        href: OPERATIONS_PATH,
+        linkLabel: "Explore Business Operations",
+      },
+    ],
   },
   problem: {
     heading: "Sound familiar?",
@@ -201,14 +231,17 @@ export const home = {
   office: {
     id: "office-support",
     icon: "inbox",
-    heading: "Need help in the office too?",
-    body: "We can also work as your office team, inside your own phone, email and business software.",
+    eyebrow: "Outsourced Business Operations",
+    heading: "Need more than just hiring?",
+    body: "HireGladd also provides outsourced office and operational support for businesses that need more than recruitment. From answering customer calls and scheduling crews to following up on estimates and managing administrative work, we help keep your business running.",
     points: [
-      "Follow up on quotes and estimates so they turn into work",
-      "Book appointments and return calls",
-      "Chase unpaid invoices so you get paid",
+      "Answer customer calls and book appointments",
+      "Schedule crews and coordinate jobs",
+      "Follow up on open estimates",
+      "Prepare invoices and keep records up to date",
     ],
-    button: "Ask about office support",
+    button: "Explore Business Operations",
+    href: OPERATIONS_PATH,
   },
   why: {
     label: "Why HireGladd",
@@ -260,7 +293,7 @@ export const home = {
       },
       {
         q: "Can you help with office work too?",
-        a: "Yes. We can follow up on quotes, book appointments and chase unpaid invoices, using your own phone and email.",
+        a: "Yes. Our Outsourced Business Operations service covers customer calls, crew scheduling, estimate follow-up, invoicing and other admin work, handled by our team inside your own phone, email and software. It's an ongoing monthly service, priced in a proposal based on what you need.",
       },
     ],
   },
@@ -314,7 +347,7 @@ export const about = {
   },
   heading: "About HireGladd",
   intro:
-    "HireGladd is a hiring firm for owner-run businesses, and we know trade and service companies especially well. We find the people our clients need, and when they want it, we work as their office team too, so the owner can stay on the jobs.",
+    "HireGladd is a hiring firm for owner-run businesses, and we know trade and service companies especially well. We find the people our clients need, and when they want it, we help run their office too, so the owner can stay on the jobs.",
   sections: [
     {
       heading: "Why we exist",
@@ -324,10 +357,18 @@ export const about = {
       ],
     },
     {
+      heading: "What we do",
+      body: [
+        "Hiring and recruitment is our main service. We find, screen and line up field and office staff, and you make every hiring decision.",
+        "For owners who also need help running the office, we offer Outsourced Business Operations: customer calls, scheduling and dispatch, estimate follow-up and back-office admin, handled by our team as an ongoing monthly service.",
+      ],
+      link: { label: "Learn about Outsourced Business Operations", href: OPERATIONS_PATH },
+    },
+    {
       heading: "How we work with you",
       body: [
         "We're a firm, not a freelancer. When you work with us, you get a team that knows your company, your roles and your customers.",
-        "We work inside the phone, email and job software you already use, in English and Spanish. You pay one flat monthly fee, with no per-hire commissions. We never charge job seekers.",
+        "We work inside the phone, email and job software you already use, in English and Spanish. For hiring, you pay one flat monthly fee, with no per-hire commissions. We never charge job seekers. Business operations support is priced in a proposal based on the work you hand off.",
       ],
     },
     {
@@ -367,6 +408,14 @@ export const contact = {
     teamSize: "Team size",
     teamSizePrompt: "Choose one",
     teamSizes: ["1–7 people", "8–15 people", "16–30 people", "31 or more"],
+    service: "What do you need help with?",
+    servicePrompt: "Choose one",
+    /** `key` is used by ?service= links (e.g. /contact/?service=operations) to preselect an option. */
+    services: [
+      { key: "hiring", label: "Hiring and recruitment" },
+      { key: "operations", label: "Business operations" },
+      { key: "both", label: "Both" },
+    ],
     phone: "Phone",
     email: "Email",
     handoff: "What's the one thing you'd hand off first?",
@@ -395,4 +444,212 @@ export const notFound = {
   heading: "We couldn't find that page.",
   body: "The page may have moved. Try the homepage or get in touch.",
   back: "Go to the homepage",
+};
+
+/** Outsourced Business Operations service page: /services/outsourced-business-operations/ */
+export const operations = {
+  path: OPERATIONS_PATH,
+  name: "Outsourced Business Operations",
+  seo: {
+    title: "Outsourced Business Operations for Contractors",
+    description:
+      "Back-office outsourcing for contractors and service businesses: customer calls, scheduling and dispatch, estimate follow-up and admin work, handled inside your systems.",
+  },
+  hero: {
+    eyebrow: "Outsourced Business Operations",
+    headline: "Your office.",
+    headlineAccent: "Our team.",
+    subhead:
+      "Running a business shouldn't mean spending your evenings answering emails, organizing schedules and chasing paperwork. HireGladd provides professional back-office and operational support, working within the systems your business already uses.",
+    secondaryCta: "See what we handle",
+    points: ["Managed monthly service", "Works in your systems", "English and Spanish"],
+  },
+  extension: {
+    eyebrow: "How we're different",
+    heading: "An extension of your business, not a virtual assistant service",
+    body: [
+      "Most virtual assistant services hand you a person and a task list. You still train them, check their work and figure out what to delegate.",
+      "We work the other way around. We learn how your business runs, then take over the office work as part of your team: answering as your company, following your process and using your phone, email, CRM and job software. It's outsourced office management that fits the way you already work.",
+    ],
+    items: [
+      {
+        icon: "tools",
+        title: "Your systems, not ours.",
+        body: "We work in the phone, email, CRM and field service software you already use. Nothing new for your crews to learn.",
+      },
+      {
+        icon: "clipboard",
+        title: "Your process, written down.",
+        body: "We document how you want calls, schedules and follow-ups handled, so the work is done the same way every time.",
+      },
+      {
+        icon: "users",
+        title: "A managed team.",
+        body: "You work with a team that knows your business, managed by us, not one freelancer you have to supervise.",
+      },
+      {
+        icon: "check",
+        title: "You stay in charge.",
+        body: "You set the priorities and make the business decisions. We keep the office work moving and keep you informed.",
+      },
+    ],
+  },
+  services: {
+    id: "services",
+    eyebrow: "What we handle",
+    heading: "Contractor office support, from the first call to the final invoice",
+    intro:
+      "Our business operations outsourcing covers five areas. Most clients start with one or two and add more as the work grows.",
+    groups: [
+      {
+        icon: "phone",
+        title: "Customer Service",
+        body: "Customers reach a real person who knows your business.",
+        points: [
+          "Inbound call handling",
+          "Customer inquiries",
+          "Appointment booking",
+          "Email and text communications",
+          "English and Spanish support",
+        ],
+      },
+      {
+        icon: "calendar",
+        title: "Scheduling and Dispatch",
+        body: "Outsourced scheduling and dispatch that keeps crews and techs where they need to be.",
+        points: [
+          "Crew scheduling",
+          "Job coordination",
+          "Calendar management",
+          "Appointment reminders",
+          "Field team communications",
+        ],
+      },
+      {
+        icon: "tag",
+        title: "Sales and Estimate Support",
+        body: "Leads get answered and open estimates get followed up.",
+        points: [
+          "Lead qualification",
+          "Estimate preparation assistance",
+          "Outstanding estimate follow-ups",
+          "CRM management",
+          "Customer reactivation",
+        ],
+      },
+      {
+        icon: "inbox",
+        title: "Back-Office Administration",
+        body: "The paperwork side of the business, kept current.",
+        points: [
+          "Invoice preparation",
+          "Payment reminders",
+          "Document management",
+          "Customer records",
+          "Job documentation",
+          "Administrative reporting",
+        ],
+      },
+      {
+        icon: "wrench",
+        title: "Operational Support",
+        body: "The systems and processes behind the day-to-day work.",
+        points: [
+          "Workflow management",
+          "Standard operating procedures",
+          "Business software administration",
+          "Operational reporting",
+          "Process improvements",
+        ],
+      },
+    ],
+  },
+  industries: {
+    eyebrow: "Who it's for",
+    heading: "Contractor administrative services for trade and service businesses",
+    body: "We work with owner-operated trade and service companies, the same businesses we hire for. If your office work happens between job sites and after hours, we can help.",
+    list: [
+      { name: "Roofing", href: "/industries/roofing/" },
+      { name: "HVAC", href: "/industries/hvac-plumbing-electrical/" },
+      { name: "Plumbing", href: "/industries/hvac-plumbing-electrical/" },
+      { name: "Electrical", href: "/industries/hvac-plumbing-electrical/" },
+      { name: "Construction", href: "" },
+      { name: "Landscaping", href: "" },
+      { name: "Cleaning", href: "/industries/commercial-cleaning/" },
+      { name: "Property maintenance", href: "" },
+      { name: "Other trade and service businesses", href: "" },
+    ],
+  },
+  howItWorks: {
+    eyebrow: "How it works",
+    heading: "A monthly service built around your workload",
+    steps: [
+      {
+        title: "A short call.",
+        body: "Tell us what's piling up in the office, which systems you use and when you need coverage.",
+      },
+      {
+        title: "A tailored proposal.",
+        body: "We put together a monthly plan based on the work you hand off, your volume and the hours you need covered.",
+      },
+      {
+        title: "We get to work.",
+        body: "We learn your process, set up inside your tools and take over the work, and we keep you posted on what's getting done.",
+      },
+    ],
+  },
+  pricing: {
+    eyebrow: "Pricing",
+    heading: "Priced for your business, not a one-size package",
+    body: "Outsourced Business Operations is an ongoing managed monthly service. Every client gets a tailored proposal, so you pay for the work you actually hand off.",
+    factorsHeading: "What shapes your proposal",
+    factors: [
+      "The tasks and services you want us to handle",
+      "Your workload: call, job and estimate volume",
+      "The hours and days you need covered",
+      "Language needs, in English, Spanish or both",
+      "The systems and software we'll work in",
+    ],
+    button: "Request a proposal",
+  },
+  hiring: {
+    icon: "users",
+    heading: "Need to hire, too?",
+    body: "Hiring is our main service. If you'd rather build your own office team, or need field staff alongside office support, we can do both.",
+    button: "See how hiring works",
+    href: "/#hiring",
+  },
+  faq: {
+    heading: "Business operations: common questions",
+    items: [
+      {
+        q: "How is this different from a virtual assistant service?",
+        a: "We don't hand you a person to manage. We learn how your business runs, document the process and handle the work as a managed team, inside your own phone, email and software.",
+      },
+      {
+        q: "What contractor administrative services do you handle?",
+        a: "Customer service, scheduling and dispatch, sales and estimate support, back-office administration and operational support. You choose which areas you want us to cover.",
+      },
+      {
+        q: "How much does it cost?",
+        a: "It's an ongoing monthly service. After a short call, we send a tailored proposal based on the work you hand off, your workload and the coverage you need.",
+      },
+      {
+        q: "Do I need to switch software?",
+        a: "No. We work within the systems you already use, such as your phone system, email, CRM and field service or job management software.",
+      },
+      {
+        q: "Can you support Spanish-speaking customers and crews?",
+        a: "Yes. We handle calls, texts and emails in English and Spanish.",
+      },
+      {
+        q: "Can I use this and your hiring service together?",
+        a: "Yes. Some owners hand us their office work and their open roles at the same time. Tell us what you need on the contact form and we'll cover both on one call.",
+      },
+    ],
+  },
+  cta: {
+    heading: "Get your evenings back.",
+    body: "Book a short call. Tell us what's piling up in the office, and we'll send you a proposal for handling it.",
+  },
 };

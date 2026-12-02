@@ -26,7 +26,7 @@ Placeholders show as yellow dashed boxes on local builds and Netlify deploy prev
 
 All wording lives in `content/en/`:
 
-- `content/en/site.ts`: homepage, about, contact, thank-you and shared copy (nav, footer, How it works).
+- `content/en/site.ts`: homepage, about, contact, thank-you, the Outsourced Business Operations page (`operations`) and shared copy (nav, footer, How it works).
 - `content/en/industries/*.json`: one file per industry page.
 
 ### Adding an industry
@@ -51,6 +51,7 @@ Articles are Markdown files in `content/en/articles/<slug>.md`, served at `/insi
 - Netlify detects it from the plain-HTML copy in `public/__forms.html`. **If you add, remove or rename a field, update both files.**
 - Spam protection: a hidden honeypot field (`bot-field`).
 - After sending, visitors land on `/thank-you/`.
+- The "What do you need help with?" field (hiring, business operations or both) can be preselected with a link like `/contact/?service=operations` (keys are in `contact.form.services`).
 - Submissions appear in Netlify → Site → Forms. Set up email notifications there.
 
 ## Spanish later
@@ -60,7 +61,7 @@ Copy lives under `content/en/`, and `lib/types.ts` has a `Locale` type. To add S
 ## SEO
 
 - Unique title, description, canonical URL and Open Graph tags per page (`lib/seo.ts`).
-- Organization schema on every page; Service and FAQ schema on the homepage and industry pages (`lib/schema.ts`).
+- Organization schema on every page; Service and FAQ schema on the homepage, industry pages and the Outsourced Business Operations page (`/services/outsourced-business-operations/`, which also has breadcrumb schema) (`lib/schema.ts`).
 - `sitemap.xml` and `robots.txt` are generated at build time.
 - Social share image: `public/og.png` (regenerate with `node scripts/make-images.mjs`).
 

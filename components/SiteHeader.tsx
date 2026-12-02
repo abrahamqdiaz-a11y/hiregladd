@@ -17,7 +17,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:h-20 sm:px-8">
         <Logo id="hg-mark-header" />
 
-        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-6 lg:flex xl:gap-8">
           {site.nav.map((item) => (
             <Link key={item.href} href={item.href} className="text-base font-semibold text-ink hover:text-accent">
               {item.label}
@@ -33,7 +33,7 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-ink md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-ink lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
@@ -44,7 +44,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label="Main" className="border-t border-line bg-white md:hidden">
+        <nav id="mobile-menu" aria-label="Main" className="border-t border-line bg-white lg:hidden">
           <ul className="mx-auto max-w-6xl px-5 py-3">
             {site.nav.map((item) => (
               <li key={item.href}>

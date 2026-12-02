@@ -5,7 +5,7 @@ import { articlesFor, articlePath } from "@/lib/articles";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { industryServiceSchema, faqSchema } from "@/lib/schema";
-import { site } from "@/content/en/site";
+import { site, home } from "@/content/en/site";
 import { Container, Section, H2, Eyebrow, ButtonLink, IconBadge } from "@/components/ui";
 import { HowItWorks, FaqList, CtaBand } from "@/components/sections";
 import { JsonLd } from "@/components/JsonLd";
@@ -139,7 +139,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
             <div className="relative flex items-start gap-4">
               <IconBadge name="inbox" dark />
               <div>
-                <p className="text-sm font-bold uppercase tracking-[0.14em] text-accent-glow">Office support</p>
+                <p className="text-sm font-bold uppercase tracking-[0.14em] text-accent-glow">{home.office.eyebrow}</p>
                 <h2 id="tasks-heading" className="mt-1 text-3xl font-extrabold sm:text-4xl">Need help in the office too?</h2>
                 <p className="mt-2 text-lg text-white/85">
                   We can also work as your office team, inside your own phone, email and job software.
@@ -159,6 +159,10 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
                 </li>
               ))}
             </ul>
+            <ButtonLink href={home.office.href} variant="inverse" className="relative mt-8">
+              {home.office.button}
+              <Icon name="arrow" className="h-5 w-5" />
+            </ButtonLink>
           </div>
         </Container>
       </section>

@@ -1,9 +1,11 @@
+import Link from "next/link";
 import { about, home } from "@/content/en/site";
 import { pageMetadata } from "@/lib/seo";
 import { isPlaceholder } from "@/lib/site";
 import { Section, H2, Placeholder } from "@/components/ui";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/sections";
+import { Icon } from "@/components/Icon";
 
 export const metadata = pageMetadata({
   title: about.seo.title,
@@ -28,6 +30,12 @@ export default function AboutPage() {
               {s.body.map((p) => (
                 <p key={p} className="mt-4 text-lg text-muted">{p}</p>
               ))}
+              {"link" in s && s.link && (
+                <Link href={s.link.href} className="mt-4 inline-flex items-center gap-2 text-lg font-bold text-accent hover:text-accent-dark">
+                  {s.link.label}
+                  <Icon name="arrow" className="h-5 w-5" />
+                </Link>
+              )}
             </div>
           ))}
 

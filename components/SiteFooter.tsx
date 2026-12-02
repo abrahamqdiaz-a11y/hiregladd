@@ -13,7 +13,7 @@ export function SiteFooter() {
 
   return (
     <footer className="on-dark bg-night text-white">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-5 py-16 sm:px-8 lg:grid-cols-6">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-5 py-16 sm:px-8 lg:grid-cols-7">
         <div className="col-span-2">
           <Logo dark id="hg-mark-footer" />
           <p className="mt-4 max-w-sm text-white/75">{site.footer.tagline}</p>
@@ -39,6 +39,7 @@ export function SiteFooter() {
           </Link>
         </div>
 
+        <FooterLinks title="Services" links={site.footer.services} />
         <FooterLinks title="Industries" links={site.footer.industries} />
         <FooterLinks
           title="Cities"

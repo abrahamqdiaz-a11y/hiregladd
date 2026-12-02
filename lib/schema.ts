@@ -1,5 +1,6 @@
 import { SITE_NAME, SITE_URL, PARENT_COMPANY, absoluteUrl } from "./site";
 import type { City, FAQ, Industry } from "./types";
+import { OPERATIONS_PATH } from "@/content/en/site";
 
 const ORG_ID = `${SITE_URL}/#organization`;
 
@@ -12,7 +13,7 @@ export function organizationSchema() {
     url: SITE_URL,
     logo: absoluteUrl("/icon.png"),
     description:
-      "Hiring, plus office support, for owner-run businesses, especially trade and service companies.",
+      "Hiring and recruitment for owner-run businesses, especially trade and service companies, plus outsourced business operations for owners who need more than hiring.",
     knowsLanguage: ["en", "es"],
     parentOrganization: { "@type": "Organization", name: PARENT_COMPANY, url: "https://echelonfox.com" },
   };
@@ -43,10 +44,10 @@ export function homeServicesSchema() {
       "/#hiring",
     ),
     service(
-      "Office support for growing businesses",
-      "We work inside your phone, email and job software as your office team: following up on estimates, booking appointments and chasing unpaid invoices.",
+      "Outsourced Business Operations",
+      "Outsourced office and operational support for trade and service businesses: customer calls, scheduling and dispatch, estimate follow-up and back-office administration, as an ongoing monthly service.",
       audience,
-      "/#office-support",
+      OPERATIONS_PATH,
     ),
   ];
 }
@@ -111,5 +112,31 @@ export function articleSchema(
     mainEntityOfPage: absoluteUrl(path),
     image: absoluteUrl("/og.png"),
     inLanguage: "en",
+  };
+}
+
+/** Service schema for the Outsourced Business Operations page, with each service area as an offer. */
+export function operationsServiceSchema(o: {
+  name: string;
+  path: string;
+  seo: { description: string };
+  services: { groups: { title: string; points: string[] }[] };
+}) {
+  return {
+    ...service(o.name, o.seo.description, "Trade and service businesses", o.path),
+    serviceType: "Business operations outsourcing",
+    alternateName: ["Back-office outsourcing for contractors", "Outsourced office management", "Contractor office support"],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: o.name,
+      itemListElement: o.services.groups.map((g) => ({
+        "@type": "OfferCatalog",
+        name: g.title,
+        itemListElement: g.points.map((p) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: p },
+        })),
+      })),
+    },
   };
 }
