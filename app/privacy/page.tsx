@@ -7,14 +7,15 @@ import { PageHero } from "@/components/PageHero";
 
 /*
  * DRAFT: FOR OWNER REVIEW.
- * This is a basic starting point covering the contact form. It is not legal advice.
+ * This is a basic starting point covering the contact form and the job seeker
+ * application (/jobs/). It is not legal advice.
  * Review it (ideally with a lawyer) before launch, and update LAST_UPDATED when you do.
  */
 const LAST_UPDATED = "November 24, 2026";
 
 export const metadata = pageMetadata({
   title: "Privacy policy",
-  description: "How HireGladd collects, uses and protects the information you send us through our contact form.",
+  description: "How HireGladd collects, uses and protects the information you send us through our contact form and job application.",
   path: "/privacy/",
 });
 
@@ -32,7 +33,10 @@ export default function PrivacyPage() {
       <Section>
         <div className="mx-auto max-w-3xl space-y-10 text-lg [&_h2]:text-2xl [&_h2]:font-bold [&_p]:mt-3 [&_p]:text-muted [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_ul]:text-muted">
           <Placeholder>
-            DRAFT FOR YOUR REVIEW. This is a basic policy covering the contact form. It isn&apos;t legal advice.
+            DRAFT FOR YOUR REVIEW. This is a basic policy covering the contact form and the job application. It
+            isn&apos;t legal advice. Because the job application collects applicant data and shares it with employers,
+            and you text applicants, have a lawyer check the &ldquo;If you apply for work&rdquo; section in particular
+            (including California and text-messaging rules).
             Please review it, ideally with a lawyer, before launch. Edit it in app/privacy/page.tsx.
           </Placeholder>
 
@@ -70,10 +74,39 @@ export default function PrivacyPage() {
             <p>We don&apos;t sell your information, and we don&apos;t share it with anyone for their own marketing.</p>
           </div>
 
+          <div id="job-seekers" className="scroll-mt-24">
+            <h2>If you apply for work</h2>
+            <p>When you apply through our jobs page, we collect:</p>
+            <ul>
+              <li>Your name, phone number and, if you give it, your email address</li>
+              <li>Your zip code or city</li>
+              <li>The kind of work you want, your experience, when you can work, how you&apos;d get to work and the languages you speak</li>
+              <li>Anything you write in the notes box</li>
+              <li>Whether you agreed to get text messages from us</li>
+            </ul>
+            <p>We use it to:</p>
+            <ul>
+              <li>Match you with companies that are hiring for work that fits you</li>
+              <li>Call you, or text you if you agreed to it, about those jobs</li>
+              <li>
+                Share your details with a company that is hiring, so they can interview you. We share only what they need
+                to consider you for the job.
+              </li>
+            </ul>
+            <p>
+              We never charge you anything. We don&apos;t sell your information. If you agreed to texts, you can reply
+              STOP at any time to stop them. Agreeing to texts is not required to apply.
+            </p>
+            <p>
+              We keep your application on file so we can match you with future jobs. You can ask us to delete it at any
+              time, and we will, except for anything we have to keep by law.
+            </p>
+          </div>
+
           <div>
             <h2>Who else handles it</h2>
             <p>
-              Our website is hosted by Netlify, which also receives and stores contact form submissions for us. We may
+              Our website is hosted by Netlify, which also receives and stores form submissions for us. We may
               also use email and calendar tools to reply to you and book calls. These providers handle your information
               only to provide their service to us.
             </p>
@@ -82,7 +115,8 @@ export default function PrivacyPage() {
           <div>
             <h2>How long we keep it</h2>
             <p>
-              We keep contact form submissions only as long as we need them to talk with you, or as required by law.
+              We keep contact form submissions only as long as we need them to talk with you, or as required by law. Job
+              applications are covered in &ldquo;If you apply for work&rdquo; above.
               You can ask us to delete your information at any time.
             </p>
           </div>

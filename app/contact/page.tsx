@@ -1,4 +1,5 @@
-import { contact } from "@/content/en/site";
+import Link from "next/link";
+import { contact, site } from "@/content/en/site";
 import { getIndustries } from "@/lib/industries";
 import { pageMetadata } from "@/lib/seo";
 import { Section } from "@/components/ui";
@@ -22,8 +23,15 @@ export default function ContactPage() {
           <div className="rounded-3xl border border-line bg-white p-6 shadow-xl shadow-accent/5 sm:p-10 lg:col-span-2">
             <ContactForm industries={industries} />
           </div>
-          <div className="lg:pt-1">
+          <div className="space-y-6 lg:pt-1">
             <BookingLink />
+            <p className="rounded-xl border border-line bg-white p-6 text-lg text-muted">
+              {contact.jobSeeker.before}{" "}
+              <Link href={site.jobsLink.href} className="font-bold text-accent underline underline-offset-2 hover:text-accent-dark">
+                {contact.jobSeeker.link}
+              </Link>{" "}
+              {contact.jobSeeker.after}
+            </p>
           </div>
         </div>
       </Section>

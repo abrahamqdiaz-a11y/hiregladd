@@ -21,6 +21,8 @@ export const site = {
     { label: "About", href: "/about/" },
   ],
   ctaLabel: "Book a call",
+  /** Small link for job seekers, shown in the header and on the contact page. */
+  jobsLink: { label: "Find work", href: "/jobs/" },
   footer: {
     tagline: "Hiring for growing businesses, with office support when you need it.",
     parent: "An EchelonFox company",
@@ -35,6 +37,8 @@ export const site = {
       { label: "Articles", href: "/articles/" },
       { label: "All industries", href: "/industries/" },
       { label: "About", href: "/about/" },
+      { label: "Find work", href: "/jobs/" },
+      { label: "Buscar trabajo", href: "/es/trabajos/" },
     ],
     company: [
       { label: "How it works", href: "/#how-it-works" },
@@ -253,7 +257,10 @@ export const home = {
         q: "Who runs background checks?",
         a: "You do, the same way you do now. You make every hiring decision.",
       },
-      { q: "Do job seekers pay anything?", a: "No. Never." },
+      {
+        q: "Do job seekers pay anything?",
+        a: "No. Never. If you're looking for work, you can apply on our Find work page, in English or Spanish.",
+      },
       {
         q: "Can you hire Spanish-speaking candidates?",
         a: "Yes. We talk with candidates in English and Spanish.",
@@ -277,7 +284,7 @@ export const howItWorks = {
   steps: [
     {
       title: "A short call.",
-      body: "Tell us which roles you need to fill, and anything else that's piling up.",
+      body: "Tell us which roles you need to fill and what a good hire looks like for you.",
     },
     {
       title: "We line up candidates.",
@@ -348,14 +355,19 @@ export const contact = {
   seo: {
     title: "Book a call",
     description:
-      "Book a short call with HireGladd. Tell us who you need to hire and what office work you'd hand off first. We'll tell you plainly how we'd handle it.",
+      "Book a short call with HireGladd. Tell us which roles you need to fill, and we'll tell you plainly how we'd fill them and what it costs.",
   },
   heading: "Book a call",
   intro:
-    "Tell us a little about your company and what you'd hand off first. We'll get back to you to set up a short call.",
+    "Tell us a little about your company and who you need to hire. We'll get back to you to set up a short call.",
   bookingHeading: "Rather pick a time yourself?",
   bookingBody: "Use our calendar to book a call directly.",
   bookingButton: "Open our calendar",
+  jobSeeker: {
+    before: "Looking for a job, not hiring?",
+    link: "Apply here instead",
+    after: "(English or Spanish).",
+  },
   bookingPlaceholderNote:
     "Calendar booking link. Add your link in content/en/site.ts → site.bookingUrl. Hidden on the live site until filled.",
   form: {
@@ -369,8 +381,8 @@ export const contact = {
     teamSizes: ["1–7 people", "8–15 people", "16–30 people", "31 or more"],
     phone: "Phone",
     email: "Email",
-    handoff: "What's the one thing you'd hand off first?",
-    handoffHint: "For example: hiring two techs, finding a dispatcher, or returning calls.",
+    roles: "Which roles do you need to fill?",
+    rolesHint: "For example: two HVAC techs, night-shift cleaners, or a dispatcher. Office help is fine to mention too.",
     required: "Required",
     submit: "Send",
     sending: "Sending…",

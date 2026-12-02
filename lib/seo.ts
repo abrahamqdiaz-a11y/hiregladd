@@ -11,6 +11,8 @@ export function pageMetadata({
   type = "website",
   published,
   modified,
+  locale = "en_US",
+  languages,
 }: {
   title: string;
   description: string;
@@ -20,18 +22,22 @@ export function pageMetadata({
   type?: "website" | "article";
   published?: string;
   modified?: string;
+  /** Open Graph locale, e.g. "es_US" for Spanish pages. */
+  locale?: string;
+  /** hreflang alternates: language code → path, e.g. { en: "/jobs/", es: "/es/trabajos/" }. */
+  languages?: Record<string, string>;
 }): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, ...(languages ? { languages } : {}) },
     robots: noindex ? { index: false, follow: true } : undefined,
     openGraph: {
       type,
       ...(type === "article" ? { publishedTime: published, modifiedTime: modified ?? published } : {}),
       siteName: SITE_NAME,
-      locale: "en_US",
+      locale,
       url: absoluteUrl(path),
       title: fullTitle,
       description,

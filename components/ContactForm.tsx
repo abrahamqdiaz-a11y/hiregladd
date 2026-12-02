@@ -108,14 +108,14 @@ export function ContactForm({ industries }: { industries: string[] }) {
       </div>
 
       <div>
-        <Label htmlFor="handoff">{f.handoff}</Label>
-        <p id="handoff-hint" className="mt-1 text-base text-muted">{f.handoffHint}</p>
+        <Label htmlFor="roles">{f.roles}</Label>
+        <p id="roles-hint" className="mt-1 text-base text-muted">{f.rolesHint}</p>
         <textarea
-          id="handoff"
-          name="handoff"
+          id="roles"
+          name="roles"
           required
           rows={4}
-          aria-describedby="handoff-hint"
+          aria-describedby="roles-hint"
           className={input}
         />
       </div>

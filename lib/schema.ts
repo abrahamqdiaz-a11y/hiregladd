@@ -38,7 +38,7 @@ export function homeServicesSchema() {
   return [
     service(
       "Hiring for growing businesses",
-      "We find, screen and line up candidates for field and office roles, and handle new-hire paperwork. One flat monthly fee, no per-hire commissions.",
+      "We find, screen and line up candidates for field and office roles. One flat monthly fee, no per-hire commissions.",
       audience,
       "/#hiring",
     ),

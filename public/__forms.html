@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Forms</title></head>
 <body>
   <!--
-    Netlify reads this file at deploy time to detect the "contact" and "unsubscribe" forms.
+    Netlify reads this file at deploy time to detect the "contact", "apply" and "unsubscribe" forms.
     It is never shown to visitors. Keep the field names in sync with
     components/ContactForm.tsx.
   -->
@@ -16,7 +16,28 @@
     <select name="team-size"><option value="8–15 people">8–15 people</option></select>
     <input name="phone" type="tel">
     <input name="email" type="email">
-    <textarea name="handoff"></textarea>
+    <textarea name="roles"></textarea>
+  </form>
+
+  <!-- Job seeker application (/jobs/ and /es/trabajos/): keep in sync with components/ApplyForm.tsx -->
+  <form name="apply" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="apply">
+    <input name="bot-field">
+    <input name="page-language" type="hidden">
+    <input name="name" type="text">
+    <input name="phone" type="tel">
+    <input name="email" type="email">
+    <input name="area" type="text">
+    <select name="work"><option value="Other">Other</option></select>
+    <select name="experience"><option value="1–3 years">1–3 years</option></select>
+    <input name="shift-days" type="checkbox" value="Yes">
+    <input name="shift-evenings" type="checkbox" value="Yes">
+    <input name="shift-overnight" type="checkbox" value="Yes">
+    <input name="shift-weekends" type="checkbox" value="Yes">
+    <select name="transport"><option value="Not sure">Not sure</option></select>
+    <select name="languages"><option value="English">English</option></select>
+    <textarea name="notes"></textarea>
+    <input name="sms-consent" type="checkbox" value="Yes">
   </form>
 
   <!-- Unsubscribe form: keep in sync with components/UnsubscribeForm.tsx -->
