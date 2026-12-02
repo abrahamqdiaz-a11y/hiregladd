@@ -189,7 +189,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
 
       {related.length > 0 && (
         <Section labelledBy="reading-heading">
-          <Eyebrow>Articles</Eyebrow>
+          <Eyebrow>Insights</Eyebrow>
           <H2 id="reading-heading">Read next</H2>
           <ul className="mt-8 grid gap-5 md:grid-cols-2">
             {related.map((a) => (

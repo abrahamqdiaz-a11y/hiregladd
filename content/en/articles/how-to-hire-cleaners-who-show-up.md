@@ -2,6 +2,7 @@
 title: "How to hire cleaners who actually show up"
 description: "Why new cleaners miss interviews and first shifts, and simple steps cleaning company owners can take to hire people who show up and stay."
 date: 2026-11-25
+updated: 2026-11-30
 industries: [commercial-cleaning]
 draft: false
 ---
@@ -51,8 +52,10 @@ That one message tells them you're real and you're interested.
 
 Before you talk about experience, ask two questions:
 
-1. "This shift is Monday to Friday, 6 to 10 p.m. Does that work every week, with your other job or family schedule?"
+1. "This shift is Monday to Friday, 6 to 10 p.m. Does that work for you every week?"
 2. "The building is in [area]. How would you get there, and how long would it take?"
+
+Ask only whether the schedule works, not why. Questions about kids, childcare or family plans can open you up to discrimination claims, and you don't need the answer. If someone says yes but hesitates, ask "Is there any week this might not work?"
 
 If either answer is shaky, it's better to find out now than after their first week. A great cleaner who can't keep your schedule isn't a great hire for this job.
 

@@ -3,3 +3,7 @@
 # (see lib/pages.ts), as long as the "to" page exists.
 /cleaning-companies    /industries/commercial-cleaning/    301
 /cleaning-companies/   /industries/commercial-cleaning/    301
+# The articles section moved to /insights/ (Nov 2026).
+/articles              /insights/                          301
+/articles/             /insights/                          301
+/articles/*            /insights/:splat                    301

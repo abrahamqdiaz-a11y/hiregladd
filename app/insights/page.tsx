@@ -7,19 +7,19 @@ import { CtaBand } from "@/components/sections";
 import { Icon } from "@/components/Icon";
 
 export const metadata = pageMetadata({
-  title: "Articles on hiring for owner-run businesses",
-  description: "Plain advice for owners of cleaning, roofing and HVAC, plumbing and electrical companies on hiring, keeping good people and running the office.",
-  path: "/articles/",
+  title: "Hiring insights for owner-run businesses",
+  description: "Plain, researched advice for owners of cleaning, roofing and HVAC, plumbing and electrical companies on hiring costs, finding good people and keeping them.",
+  path: "/insights/",
 });
 
-export default function ArticlesPage() {
+export default function InsightsPage() {
   const articles = getArticles();
   return (
     <>
       <PageHero
-        eyebrow="Articles"
+        eyebrow="Insights"
         title="Hiring advice for busy owners"
-        intro="Short, practical reads on finding good people, getting them to show up and keeping them."
+        intro="Practical, researched reads on what hiring really costs, finding good people, getting them to show up and keeping them."
       />
       <Section tone="dots" labelledBy="list-heading">
         <h2 id="list-heading" className="sr-only">All articles</h2>

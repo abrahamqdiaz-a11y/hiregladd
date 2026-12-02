@@ -49,7 +49,10 @@ function render(md: string) {
     }
     return `<h${depth}>${inner}</h${depth}>`;
   };
-  const html = marked.parse(md, { renderer, async: false }) as string;
+  const html = (marked.parse(md, { renderer, async: false }) as string)
+    // Let wide tables scroll sideways on phones instead of widening the page.
+    .replace(/<table>/g, '<div class="table-wrap"><table>')
+    .replace(/<\/table>/g, "</table></div>");
   return { html, headings };
 }
 
@@ -94,7 +97,7 @@ export function articlesFor(industry: string, locale: Locale = "en"): Article[] 
   return load(locale).filter((a) => a.industries.includes(industry));
 }
 
-export const articlePath = (a: { slug: string }) => `/articles/${a.slug}/`;
+export const articlePath = (a: { slug: string }) => `/insights/${a.slug}/`;
 
 export function formatDate(iso: string) {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });

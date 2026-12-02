@@ -5,7 +5,8 @@ import { getIndustry } from "@/lib/industries";
 import { getCities, cityPath } from "@/lib/cities";
 import { pageMetadata } from "@/lib/seo";
 import { articleSchema, breadcrumbSchema } from "@/lib/schema";
-import { site } from "@/content/en/site";
+import { site, about } from "@/content/en/site";
+import { isPlaceholder } from "@/lib/site";
 import { Container, ButtonLink } from "@/components/ui";
 import { CtaBand } from "@/components/sections";
 import { JsonLd } from "@/components/JsonLd";
@@ -39,11 +40,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const path = articlePath(a);
   const crumbs = [
     { name: "Home", path: "/" },
-    { name: "Articles", path: "/articles/" },
+    { name: "Insights", path: "/insights/" },
     { name: a.title, path },
   ];
   const industries = a.industries.map((s) => getIndustry(s)).filter(Boolean);
   const cities = getCities().filter((c) => a.industries.includes(c.industry));
+  const founder = about.founder;
+  const hasFounder = !isPlaceholder(founder.name);
+  const byline = hasFounder ? founder.name : "the HireGladd team";
 
   return (
     <>
@@ -54,13 +58,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-white/75">
                 <li><Link href="/" className="hover:text-white">Home</Link></li>
                 <li aria-hidden="true">/</li>
-                <li><Link href="/articles/" className="hover:text-white">Articles</Link></li>
+                <li><Link href="/insights/" className="hover:text-white">Insights</Link></li>
               </ol>
             </nav>
             <h1 className="mt-6 max-w-4xl text-[2.2rem] font-extrabold leading-[1.1] sm:text-5xl">{a.title}</h1>
             <p className="mt-5 max-w-2xl text-lg text-white/80 sm:text-xl">{a.description}</p>
             <p className="mt-6 text-sm font-semibold text-white/75">
-              By the HireGladd team · <time dateTime={a.date}>{formatDate(a.date)}</time>
+              By {byline} · <time dateTime={a.date}>{formatDate(a.date)}</time>
               {a.updated && a.updated !== a.date && (
                 <> · Updated <time dateTime={a.updated}>{formatDate(a.updated)}</time></>
               )}
@@ -77,6 +81,30 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </p>
             )}
             <div className="prose" dangerouslySetInnerHTML={{ __html: a.html }} />
+
+            <section aria-labelledby="author-heading" className="mt-14 rounded-2xl border border-line bg-wash p-6 sm:p-8">
+              <p id="author-heading" className="text-sm font-bold uppercase tracking-[0.14em] text-accent">About the author</p>
+              {hasFounder ? (
+                <>
+                  <p className="mt-3 text-xl font-extrabold">{founder.name}</p>
+                  {!isPlaceholder(founder.role) && <p className="text-muted">{founder.role}, HireGladd</p>}
+                  {!isPlaceholder(founder.bio) && <p className="mt-3 text-[#374151]">{founder.bio}</p>}
+                </>
+              ) : (
+                <>
+                  <p className="mt-3 text-xl font-extrabold">The HireGladd team</p>
+                  <p className="mt-3 text-[#374151]">
+                    HireGladd finds and screens field and office staff for owner-run cleaning, roofing and HVAC,
+                    plumbing and electrical companies, in English and Spanish. We write about what we see on hiring
+                    calls every week.
+                  </p>
+                </>
+              )}
+              <p className="mt-4 text-sm text-muted">
+                We check facts against the sources linked in each article and update articles when the numbers change.{" "}
+                <Link href="/about/" className="font-semibold text-accent underline underline-offset-2">More about us</Link>
+              </p>
+            </section>
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start" aria-label="Article sidebar">
@@ -131,7 +159,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         body="Book a short call. Tell us which roles you need to fill, and we'll tell you plainly how we'd fill them."
       />
 
-      <JsonLd data={[articleSchema(a, path), breadcrumbSchema(crumbs)]} />
+      <JsonLd data={[articleSchema(a, path, hasFounder ? { name: founder.name, jobTitle: isPlaceholder(founder.role) ? undefined : founder.role } : undefined), breadcrumbSchema(crumbs)]} />
     </>
   );
 }

@@ -92,7 +92,11 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
   };
 }
 
-export function articleSchema(a: { title: string; description: string; date: string; updated?: string }, path: string) {
+export function articleSchema(
+  a: { title: string; description: string; date: string; updated?: string },
+  path: string,
+  author?: { name: string; jobTitle?: string },
+) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -100,7 +104,9 @@ export function articleSchema(a: { title: string; description: string; date: str
     description: a.description,
     datePublished: a.date,
     dateModified: a.updated ?? a.date,
-    author: { "@id": ORG_ID },
+    author: author
+      ? { "@type": "Person", name: author.name, jobTitle: author.jobTitle, url: absoluteUrl("/about/"), worksFor: { "@id": ORG_ID } }
+      : { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     mainEntityOfPage: absoluteUrl(path),
     image: absoluteUrl("/og.png"),
