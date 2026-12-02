@@ -350,45 +350,147 @@ export const about = {
   seo: {
     title: "About HireGladd",
     description:
-      "HireGladd is a hiring and office-support firm for owner-run businesses. One flat monthly fee, English and Spanish. An EchelonFox company.",
+      "HireGladd is the hiring team for owner-run trade and service companies: roofing, HVAC, plumbing, electrical and commercial cleaning. One flat monthly fee, English and Spanish.",
   },
-  heading: "About HireGladd",
+  heading: "The hiring team small companies never had",
   intro:
-    "HireGladd is a hiring firm for owner-run businesses, and we know trade and service companies especially well. We find the people our clients need, and when they want it, we help run their office too, so the owner can stay on the jobs.",
-  sections: [
-    {
-      heading: "Why we exist",
-      body: [
-        "Owners of roofing, HVAC, plumbing, electrical and cleaning companies are some of the hardest-working people we know. Most of them are on job sites all day, short on people, and doing office work at night.",
-        "Big companies have a hiring team and an office staff. A company with 15 people usually has the owner. We built HireGladd to be that team for them.",
-      ],
-    },
-    {
-      heading: "What we do",
-      body: [
-        "Hiring and recruitment is our main service. We find, screen and line up field and office staff, and you make every hiring decision.",
-        "For owners who also need help running the office, we offer Outsourced Business Operations: customer calls, scheduling and dispatch, estimate follow-up and back-office admin, handled by our team as an ongoing monthly service.",
-      ],
-      link: { label: "Learn about Outsourced Business Operations", href: OPERATIONS_PATH },
-    },
-    {
-      heading: "How we work with you",
-      body: [
-        "We're a firm, not a freelancer. When you work with us, you get a team that knows your company, your roles and your customers.",
-        "We work inside the phone, email and job software you already use, in English and Spanish. For hiring, you pay one flat monthly fee, with no per-hire commissions. We never charge job seekers. Business operations support is priced in a proposal based on the work you hand off.",
-      ],
-    },
-    {
-      heading: "Part of EchelonFox",
-      body: ["HireGladd is an EchelonFox company."],
-    },
-  ],
+    "HireGladd finds, screens and lines up field and office staff for owner-run trade and service companies. We work like an in-house hiring team, for one flat monthly fee, so the owner can stay on the jobs.",
+
+  story: {
+    eyebrow: "Why we exist",
+    heading: "Hiring shouldn't fall on the owner at 10 p.m.",
+    body: [
+      "Owners of roofing, HVAC, plumbing, electrical and cleaning companies are some of the hardest-working people we know. Most of them are on job sites all day, short on people, and doing office work at night.",
+      "Big companies have a recruiter, an HR person and an office manager. A company with 15 people usually has the owner. So the owner writes the job ads, sorts the applications, makes the calls, clears a morning for interviews, and then watches half the people not show up.",
+      "We built HireGladd to be the hiring team those companies never had. Not a job board that sends you a pile of applications. Not an agency that takes a cut of every hire. A team that knows your company and keeps your roles filled.",
+    ],
+  },
+
+  who: {
+    eyebrow: "Who we work with",
+    heading: "Built for trade and service companies",
+    body: "Most of our clients are owner-run companies with about 8 to 30 people, the size where hiring is constant but there's no one whose job it is.",
+    items: [
+      { icon: "sparkle", title: "Commercial cleaning", body: "Night and weekend crews, floor techs and site supervisors." },
+      { icon: "roof", title: "Roofing", body: "Roofers, laborers, crew leads and estimators, before the busy season." },
+      { icon: "wrench", title: "HVAC, plumbing and electrical", body: "Techs, apprentices, installers and dispatchers." },
+      { icon: "clipboard", title: "Their offices", body: "Dispatchers, schedulers, receptionists, estimators and admin staff." },
+    ],
+  },
+
+  process: {
+    eyebrow: "How we hire for you",
+    heading: "What happens after the first call",
+    steps: [
+      {
+        title: "We learn your company.",
+        body: "Which roles, which shifts, what you pay, how far people can drive, and what a good hire looks like for you. The details that decide whether someone stays.",
+      },
+      {
+        title: "We find people.",
+        body: "We write clear job posts with the real pay, hours and location, in English and Spanish where it helps, and we reach out to candidates directly.",
+      },
+      {
+        title: "We talk to them first.",
+        body: "We call candidates quickly, check that the schedule, pay and commute work for them, and ask about their experience before you ever spend time on them.",
+      },
+      {
+        title: "You meet the ones worth meeting.",
+        body: "We book interviews on your schedule. You interview, run your usual background check, and make every hiring decision.",
+      },
+      {
+        title: "We stay on it.",
+        body: "Your fee covers the month, not a single hire, so we keep working your open roles. If a new hire leaves in their first 30 days, we replace them at no extra cost.",
+      },
+    ],
+  },
+
+  beliefs: {
+    eyebrow: "What we believe",
+    heading: "How we run the business",
+    items: [
+      {
+        icon: "tag",
+        title: "Flat fees keep us honest.",
+        body: "When a recruiter earns a share of every hire's pay, more hires and higher salaries pay them more. One flat monthly fee means we're paid to find the right people, not the most people.",
+      },
+      {
+        icon: "check",
+        title: "Fewer, better candidates.",
+        body: "A stack of 80 applications isn't help. A short list of people who want the job, can work the shift and can get there is.",
+      },
+      {
+        icon: "chat",
+        title: "Spanish isn't an extra.",
+        body: "Many of the best cleaners, roofers and helpers speak Spanish first. We recruit, screen and follow up in Spanish as a normal part of the work.",
+      },
+      {
+        icon: "shield",
+        title: "Job seekers are never the product.",
+        body: "Candidates never pay us anything. We're straight with them about pay and hours, and we call them back. Good people come back and send their friends.",
+      },
+      {
+        icon: "users",
+        title: "You stay in charge.",
+        body: "We bring people to your door. Who you hire, what you pay and how you run your crew stay your call.",
+      },
+      {
+        icon: "tools",
+        title: "Nothing new to learn.",
+        body: "We work with your phone, your email and the tools you already use, so working with us doesn't add work.",
+      },
+    ],
+  },
+
+  notUs: {
+    eyebrow: "What we're not",
+    heading: "How we're different",
+    items: [
+      {
+        title: "Not a temp agency.",
+        body: "The people we find become your employees, on your payroll, working for you long term. No markup on every hour they work.",
+      },
+      {
+        title: "Not a job board.",
+        body: "We don't hand you applications to sort. We do the sorting and the first conversations.",
+      },
+      {
+        title: "Not a commission recruiter.",
+        body: "No percentage of anyone's yearly pay, and no new fee every time you hire.",
+      },
+    ],
+  },
+
+  services: {
+    eyebrow: "What we do",
+    heading: "Hiring first, office help when you need it",
+    body: [
+      "Hiring and recruitment is our main service. We find, screen and line up field and office staff for one flat monthly fee, and you make every hiring decision.",
+      "For owners who also need help running the office, we offer Outsourced Business Operations: customer calls, scheduling and dispatch, estimate follow-up and back-office admin, handled by our team as an ongoing monthly service, priced in a proposal based on the work you hand off.",
+    ],
+    link: { label: "Learn about Outsourced Business Operations", href: OPERATIONS_PATH },
+  },
+
+  jobSeekers: {
+    heading: "Looking for work?",
+    body: "We help local cleaning and trade companies hire. Apply once, free, in English or Spanish, and we'll reach out when a company near you is hiring for work that fits.",
+    links: [
+      { label: "Apply in English", href: "/jobs/" },
+      { label: "Aplicar en español", href: "/es/trabajos/", lang: "es" },
+    ],
+  },
+
   founder: {
     heading: "Who's behind HireGladd",
     /** Replace with your real bio. While it's a placeholder, it's hidden on the live site. */
     name: "[YOUR NAME]",
     role: "[YOUR TITLE]",
     bio: "[YOUR BIO: a few sentences on who you are, your background, and why you started HireGladd.]",
+  },
+
+  cta: {
+    heading: "Want a hiring team without hiring one?",
+    body: "Book a short call. Tell us which roles you need to fill, and we'll tell you plainly how we'd fill them and what it costs.",
   },
 };
 
