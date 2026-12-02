@@ -23,6 +23,9 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
+          <Link href={site.jobsLink.href} className="text-base font-medium text-muted underline-offset-4 hover:text-accent hover:underline">
+            {site.jobsLink.label}
+          </Link>
           <Link
             href="/contact/"
             className="inline-flex min-h-11 items-center rounded-xl bg-accent px-5 text-base font-bold shadow-md shadow-accent/25 text-white hover:bg-accent-dark"
@@ -57,6 +60,15 @@ export function SiteHeader() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href={site.jobsLink.href}
+                className="block py-3 text-lg font-medium text-muted"
+                onClick={() => setOpen(false)}
+              >
+                {site.jobsLink.label}
+              </Link>
+            </li>
             <li className="pb-3 pt-2">
               <Link
                 href="/contact/"

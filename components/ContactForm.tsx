@@ -43,6 +43,9 @@ export function ContactForm({ industries }: { industries: string[] }) {
     if (match) setService(match.label);
   }, [f.services]);
 
+  const selected = f.services.find((s) => s.label === service || s.key === service)?.key ?? "hiring";
+  const needs = f.needs[selected] ?? f.needs.hiring;
+
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
@@ -133,14 +136,14 @@ export function ContactForm({ industries }: { industries: string[] }) {
       </div>
 
       <div>
-        <Label htmlFor="handoff">{f.handoff}</Label>
-        <p id="handoff-hint" className="mt-1 text-base text-muted">{f.handoffHint}</p>
+        <Label htmlFor="needs">{needs.label}</Label>
+        <p id="needs-hint" className="mt-1 text-base text-muted">{needs.hint}</p>
         <textarea
-          id="handoff"
-          name="handoff"
+          id="needs"
+          name="needs"
           required
           rows={4}
-          aria-describedby="handoff-hint"
+          aria-describedby="needs-hint"
           className={input}
         />
       </div>

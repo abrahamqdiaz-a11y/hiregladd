@@ -51,8 +51,18 @@ Articles are Markdown files in `content/en/articles/<slug>.md`, served at `/insi
 - Netlify detects it from the plain-HTML copy in `public/__forms.html`. **If you add, remove or rename a field, update both files.**
 - Spam protection: a hidden honeypot field (`bot-field`).
 - After sending, visitors land on `/thank-you/`.
+- The last field (`needs`) changes its question with the service chosen: roles to fill, work to hand off, or both.
 - The "What do you need help with?" field (hiring, business operations or both) can be preselected with a link like `/contact/?service=operations` (keys are in `contact.form.services`).
 - Submissions appear in Netlify → Site → Forms. Set up email notifications there.
+
+## Job seeker application (`/jobs/` and `/es/trabajos/`)
+
+- Copy for both languages is in `content/jobs.ts` (`jobsEn`, `jobsEs`, same shape). The page template is `components/JobsPage.tsx`; the form is `components/ApplyForm.tsx`.
+- Both pages post to one Netlify form named `apply`. The hidden `page-language` field says which page it came from, and option values are always English, so submissions read the same in Netlify.
+- After sending, applicants land on `/jobs/thanks/` or `/es/trabajos/gracias/`.
+- The form is also declared in `public/__forms.html`. **If you add, remove or rename a field, update both files.**
+- Set up a Netlify notification for the `apply` form, and reply quickly. The pages tell applicants we'll call or text when there's a match.
+- The pages make no promise of a specific job and list no openings. If you later post real openings, add them with JobPosting schema so they show in Google's job search, and only for jobs that are really open.
 
 ## Spanish later
 

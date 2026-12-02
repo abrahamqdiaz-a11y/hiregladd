@@ -9,7 +9,7 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const pages = ["/", "/industries/", "/insights/", "/about/", "/contact/", "/privacy/"];
+  const pages = ["/", "/industries/", "/insights/", "/about/", "/contact/", "/jobs/", "/es/trabajos/", "/privacy/"];
   return [
     ...pages.map((p) => ({
       url: absoluteUrl(p),
