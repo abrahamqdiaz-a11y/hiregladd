@@ -110,6 +110,7 @@ export function JobsPage({ copy }: { copy: JobsCopy }) {
           <div className="mt-8">
             <ApplyForm copy={copy} />
           </div>
+          <p className="mt-6 border-t border-line pt-5 text-sm leading-relaxed text-muted">{copy.eeo}</p>
         </div>
       </Section>
 

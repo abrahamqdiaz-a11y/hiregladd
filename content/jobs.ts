@@ -21,6 +21,8 @@ export type JobsCopy = {
   work: { heading: string; items: { icon: string; title: string; body: string }[] };
   steps: { heading: string; items: { title: string; body: string }[] };
   formIntro: { heading: string; body: string };
+  /** Equal opportunity and fair chance statement, shown in small print below the form. */
+  eeo: string;
   form: {
     name: string;
     phone: string;
@@ -180,6 +182,8 @@ export const jobsEn: JobsCopy = {
     privacyNote: "We share your details only with companies hiring for work that fits you. See our",
     privacyLink: "privacy policy",
   },
+  eeo:
+    "HireGladd screens and refers candidates to the companies we work with, and those companies make the hiring decisions. We are committed to equal opportunity, and we consider and refer candidates without regard to race, color, religion, sex (including pregnancy), sexual orientation, gender identity or expression, national origin, age, disability (including a history of disability or perceived disability), genetic information, veteran or military status, or any other status protected by law. We will consider qualified applicants with criminal histories in a manner consistent with applicable fair chance laws.",
   faq: {
     heading: "Questions",
     items: [
@@ -337,6 +341,8 @@ export const jobsEs: JobsCopy = {
     privacyNote: "Solo compartimos sus datos con empresas que contratan para trabajos que le quedan bien. Vea nuestra",
     privacyLink: "política de privacidad (en inglés)",
   },
+  eeo:
+    "HireGladd evalúa y recomienda candidatos a las empresas con las que trabajamos, y esas empresas toman las decisiones de contratación. Estamos comprometidos con la igualdad de oportunidades y consideramos y recomendamos candidatos sin importar su raza, color, religión, sexo (incluido el embarazo), orientación sexual, identidad o expresión de género, origen nacional, edad, discapacidad (incluido un historial de discapacidad o una discapacidad percibida), información genética, condición de veterano o militar, o cualquier otra condición protegida por la ley. Consideraremos a solicitantes calificados con antecedentes penales de acuerdo con las leyes de oportunidad justa aplicables.",
   faq: {
     heading: "Preguntas",
     items: [
