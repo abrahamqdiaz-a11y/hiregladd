@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 import { industryServiceSchema, faqSchema } from "@/lib/schema";
 import { site, home } from "@/content/en/site";
 import { Container, Section, H2, Eyebrow, ButtonLink, IconBadge } from "@/components/ui";
-import { HowItWorks, FaqList, CtaBand } from "@/components/sections";
+import { HowItWorks, FaqList, CtaBand, FeatureGrid } from "@/components/sections";
 import { JsonLd } from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import type { Role } from "@/lib/types";
@@ -61,6 +61,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
   if (!industry) notFound();
   const cities = getCities().filter((c) => c.industry === industry.slug);
   const related = articlesFor(industry.slug);
+  const rs = industry.rolesSection;
 
   return (
     <>
@@ -112,15 +113,16 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       <Section tone="dots" labelledBy="roles-heading" id="hiring">
         <div className="max-w-2xl">
           <Eyebrow>Hiring</Eyebrow>
-          <H2 id="roles-heading">Roles we hire for</H2>
+          <H2 id="roles-heading">{rs?.heading ?? "Roles we hire for"}</H2>
           <p className="mt-5 text-lg text-muted sm:text-xl">
-            We find, screen and line up candidates, and handle the new-hire paperwork.
+            {rs?.intro ?? "We find, screen and line up candidates, and handle the new-hire paperwork."}
           </p>
         </div>
         <div className="mt-12 grid gap-5 md:grid-cols-2">
-          <RoleList title="In the field" icon="hardhat" roles={industry.roles.field} />
-          <RoleList title="In the office" icon="users" roles={industry.roles.office} />
+          <RoleList title={rs?.field?.title ?? "In the field"} icon={rs?.field?.icon ?? "hardhat"} roles={industry.roles.field} />
+          <RoleList title={rs?.office?.title ?? "In the office"} icon={rs?.office?.icon ?? "users"} roles={industry.roles.office} />
         </div>
+        {rs?.note && <p className="mt-8 max-w-3xl text-lg text-muted">{rs.note}</p>}
         <div className="mt-10">
           <ButtonLink href="/contact/">
             {site.ctaLabel}
@@ -131,7 +133,19 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
 
       <HowItWorks showButton={false} />
 
+      {industry.why && (
+        <Section tone="wash" labelledBy="why-heading" id="why">
+          <div className="max-w-3xl">
+            <Eyebrow>{industry.why.eyebrow}</Eyebrow>
+            <H2 id="why-heading">{industry.why.heading}</H2>
+            {industry.why.body && <p className="mt-5 text-lg text-muted sm:text-xl">{industry.why.body}</p>}
+          </div>
+          <FeatureGrid items={industry.why.items} cols={3} />
+        </Section>
+      )}
+
       {/* Office support: smaller, second offer */}
+      {industry.officeTasks && industry.officeTasks.length > 0 && (
       <section id="office-support" aria-labelledby="tasks-heading" className="bg-paper pb-16 sm:pb-24">
         <Container>
           <div className="on-dark relative overflow-hidden rounded-3xl bg-gradient-to-br from-accent to-accent-dark p-6 text-white sm:p-10">
@@ -166,6 +180,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           </div>
         </Container>
       </section>
+      )}
 
       {cities.length > 0 && (
         <Section tone="wash" labelledBy="cities-heading" id="cities">

@@ -54,9 +54,9 @@ export function homeServicesSchema() {
 
 export function industryServiceSchema(i: Industry) {
   return service(
-    `Hiring and office support for ${i.name.toLowerCase()} companies`,
+    i.schema?.name ?? `Hiring and office support for ${i.name.toLowerCase()} companies`,
     i.seo.description,
-    `${i.name} companies`,
+    i.schema?.audience ?? `${i.name} companies`,
     `/industries/${i.slug}/`,
   );
 }

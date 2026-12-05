@@ -1,0 +1,115 @@
+{
+  "slug": "hospitality",
+  "order": 4,
+  "name": "Restaurants & Hospitality",
+  "icon": "chef",
+  "summary": "Line cooks, prep cooks and dishwashers, screened by a chef, for restaurant groups, hotels and clubs.",
+  "seo": {
+    "title": "Restaurant staffing service for kitchen teams",
+    "description": "Restaurant and hotel kitchen staffing, run by a chef. We find and screen line cooks, prep cooks and dishwashers in English and Spanish. One flat monthly fee."
+  },
+  "hero": {
+    "headline": "Cooks who still show up after a slammed Friday.",
+    "subhead": "A chef-run restaurant staffing service for restaurant groups, hotels, country clubs and caterers. We find and screen line cooks, prep cooks and dishwashers in English and Spanish, and only send you people ready to work."
+  },
+  "rolesSection": {
+    "heading": "Hire line cooks, prep cooks and dishwashers who show up",
+    "intro": "Kitchen staffing for every station, from the dish pit to the pass. You get people who are ready to work, not a stack of résumés.",
+    "note": "Chef-level searches for sous chefs, executive chefs and kitchen managers are a separate service. Ask about it on the call. We can help with front-of-house roles too, but the kitchen is where we're strongest.",
+    "field": {
+      "title": "Kitchen crew",
+      "icon": "chef"
+    },
+    "office": {
+      "title": "Kitchen leadership",
+      "icon": "clipboard"
+    }
+  },
+  "roles": {
+    "field": [
+      {
+        "title": "Line cooks",
+        "note": "Grill, sauté, fry and flat-top. People who keep up when the tickets stack up."
+      },
+      {
+        "title": "Prep cooks",
+        "note": "Knife skills, prep lists and a walk-in that's ready before service."
+      },
+      {
+        "title": "Dishwashers",
+        "note": "The job that keeps the whole kitchen moving. We treat it that way."
+      }
+    ],
+    "office": [
+      {
+        "title": "Sous chefs",
+        "note": "A second in command who can run the pass when you're not there."
+      },
+      {
+        "title": "Executive chefs",
+        "note": "For a new location, a hotel kitchen or a menu that needs a leader."
+      },
+      {
+        "title": "Kitchen managers",
+        "note": "Ordering, schedules, food cost and a crew that runs right."
+      }
+    ]
+  },
+  "pains": [
+    "The cook looked great on paper. First busy Friday, they fell apart and walked out mid-shift.",
+    "Turnover never stops. Every week it's another no-call, no-show, and my sous ends up on dish.",
+    "My kitchen managers spend half their week on interviews instead of running the kitchen."
+  ],
+  "why": {
+    "eyebrow": "Why a chef-run service",
+    "heading": "Kitchen staffing run by a chef, not a generic recruiter",
+    "body": "HireGladd is run by a chef with years of restaurant kitchen experience. We look at cooks the way a chef would, because that's what we are.",
+    "items": [
+      {
+        "icon": "chef",
+        "title": "We know the work.",
+        "body": "Doubles, holiday rushes, a station that's down a person. We know what your kitchen actually needs, so you don't have to explain it."
+      },
+      {
+        "icon": "check",
+        "title": "Ready for a real service.",
+        "body": "A résumé that says \"line cook\" doesn't mean much. You only meet people we'd put on the line ourselves."
+      },
+      {
+        "icon": "chat",
+        "title": "English and Spanish.",
+        "body": "A lot of great cooks are more at home in Spanish. We talk with candidates in both, so you don't miss them."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "Who do you work with?",
+      "a": "Restaurant groups with about 3 to 20 locations, hotels, country clubs, caterers, and senior living and hospital dining teams. If you're hiring cooks across more than one kitchen, we're built for you."
+    },
+    {
+      "q": "Can you find cooks for nights, weekends and doubles?",
+      "a": "Yes. Tell us the shifts, the stations and the pay, and we only send people who can work that schedule."
+    },
+    {
+      "q": "A lot of our kitchen speaks Spanish. Is that a problem?",
+      "a": "No. We talk with candidates in English and Spanish, so good cooks don't get passed over because of a phone call in their second language."
+    },
+    {
+      "q": "Can you find a sous chef or executive chef?",
+      "a": "Yes. Chef-level searches for sous chefs, executive chefs and kitchen managers are a separate service from our monthly kitchen staffing. We'll walk you through it on a call."
+    },
+    {
+      "q": "How is this different from a kitchen staffing agency?",
+      "a": "Most agencies add a markup to every hour your cooks work or charge a fee for every hire. We charge one flat monthly fee. Your cooks are your employees from day one, with no markup on their hours."
+    }
+  ],
+  "schema": {
+    "name": "Restaurant and kitchen staffing",
+    "audience": "Restaurant groups, hotels, country clubs, caterers and senior living dining"
+  },
+  "cta": {
+    "heading": "Get back to running your kitchen.",
+    "body": "Book a short call. Tell us which stations you can't keep staffed, and we'll tell you plainly how we'd fill them."
+  }
+}
