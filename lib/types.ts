@@ -17,7 +17,21 @@ export type Industry = {
   seo: { title: string; description: string };
   hero: { headline: string; subhead: string };
   roles: { field: Role[]; office: Role[] };
-  officeTasks: { title: string; detail: string }[];
+  /** Optional: heading, intro and group labels for the roles section. Defaults suit trade companies. */
+  rolesSection?: {
+    heading?: string;
+    intro?: string;
+    /** Shown under the two role lists. */
+    note?: string;
+    field?: { title: string; icon: string };
+    office?: { title: string; icon: string };
+  };
+  /** Optional: "why us" section after How it works. */
+  why?: { eyebrow: string; heading: string; body?: string; items: { icon: string; title: string; body: string }[] };
+  /** Office support offer. Leave out to hide that section on this page. */
+  officeTasks?: { title: string; detail: string }[];
+  /** Optional: Service schema name and audience. Defaults to "Hiring and office support for <name> companies". */
+  schema?: { name: string; audience: string };
   /** Exactly 3 pain points, written the way an owner would say them. */
   pains: string[];
   faqs: FAQ[];

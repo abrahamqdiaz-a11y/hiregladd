@@ -9,7 +9,7 @@ import type { Industry, Locale } from "./types";
  */
 const REQUIRED: (keyof Industry)[] = [
   "slug", "order", "name", "icon", "summary", "seo", "hero",
-  "roles", "officeTasks", "pains", "faqs", "cta",
+  "roles", "pains", "faqs", "cta",
 ];
 
 function load(locale: Locale): Industry[] {

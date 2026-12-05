@@ -40,6 +40,7 @@ export const site = {
       { label: "Cleaning companies", href: "/cleaning-companies/" },
       { label: "Roofing", href: "/industries/roofing/" },
       { label: "HVAC, Plumbing & Electrical", href: "/industries/hvac-plumbing-electrical/" },
+      { label: "Restaurants & Hospitality", href: "/industries/hospitality/" },
     ],
     resources: [
       { label: "Insights", href: "/insights/" },
@@ -166,7 +167,7 @@ export const home = {
     points: [
       { icon: "check", text: "Screened before you ever talk to them" },
       { icon: "calendar", text: "Interviews booked on your schedule" },
-      { icon: "refresh", text: "If a new hire leaves in their first 30 days, we replace them at no extra cost" },
+      { icon: "chat", text: "Candidates screened in English and Spanish" },
     ],
   },
   roles: {
@@ -207,8 +208,8 @@ export const home = {
     items: [
       {
         icon: "refresh",
-        title: "Free replacement.",
-        body: "If a new hire leaves in their first 30 days, we find you someone else at no extra cost.",
+        title: "No per-hire fees.",
+        body: "Hire one person or ten in a month. Your fee stays the same.",
       },
       {
         icon: "tag",
@@ -228,7 +229,6 @@ export const home = {
     rows: [
       { label: "How you pay", them: "A share of each new hire's yearly pay", us: "One flat monthly fee" },
       { label: "Hiring several people", them: "A new fee for every hire", us: "Same flat fee" },
-      { label: "Someone quits early", them: "Often your problem", us: "We replace them, free" },
       { label: "Office help", them: "Not part of the deal", us: "Available when you need it" },
     ],
   },
@@ -283,10 +283,6 @@ export const home = {
         a: "Field roles like technicians, crew members and cleaners, and office roles like dispatchers, receptionists and estimators.",
       },
       {
-        q: "What if someone quits early?",
-        a: "If they leave in their first 30 days, we find a replacement at no extra cost.",
-      },
-      {
         q: "Who runs background checks?",
         a: "You do, the same way you do now. You make every hiring decision.",
       },
@@ -334,11 +330,11 @@ export const industriesIndex = {
   seo: {
     title: "Industries we serve",
     description:
-      "HireGladd hires techs, crews and office staff for roofing, HVAC, plumbing, electrical and commercial cleaning companies with about 8 to 30 people.",
+      "HireGladd hires techs, crews, cooks and office staff for roofing, HVAC, plumbing, electrical, commercial cleaning, restaurant and hospitality businesses.",
   },
   heading: "Industries we serve",
   intro:
-    "We hire for owner-run trade and service companies, usually with 8 to 30 people. Pick your trade to see the roles we fill.",
+    "We hire for trade and service companies, from roofing crews to restaurant kitchens. Pick your industry to see the roles we fill.",
   cardLink: "See how we help",
   notListed: {
     heading: "Don't see your trade?",
@@ -400,7 +396,7 @@ export const about = {
       },
       {
         title: "We stay on it.",
-        body: "Your fee covers the month, not a single hire, so we keep working your open roles. If a new hire leaves in their first 30 days, we replace them at no extra cost.",
+        body: "Your fee covers the month, not a single hire, so we keep working your open roles.",
       },
     ],
   },
